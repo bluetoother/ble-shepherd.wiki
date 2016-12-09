@@ -39,12 +39,10 @@ var BleShepherd = require('ble-shepherd');
 
 var central = new BleShepherd('noble');		// 'noble' sub-module targeting on BLE4.0 USB adapter
 
-central.on('ready', bleApp);	// central will fire a ready event when it is ready
 central.start();				// start the central
-
-function bleApp () { 
-	// we will implement BLE application later
-}
+central.on('ready', function () {	// central will fire a ready event when it is ready
+	// we will implement later
+});
 ```
 
 ### 4. Allow BLE devices join the network
@@ -61,37 +59,36 @@ Note: By default ble-shepherd will add all BLE peripheral devices to the network
 var BleShepherd = require('ble-shepherd');
 
 var central = new BleShepherd('noble');
-
-central.on('ready', bleApp);	
+	
 central.start();
 
-function bleApp () {
-	// allow devices to join the network, see [1]
+central.on('ready', function () {
+    // allow devices to join the network, see [1]
 	console.log('Server is ready. Allow devices to join the network within 300 secs.');
 	central.permitJoin(300);
-	
-	// see [2]
-	central.on('ind', function (msg) {
-		var dev = msg.periph;
+});
 
-		switch (msg.type) {
-			case 'devIncoming': 
-				// show device basic information, see [3]
-				console.log('Device Name: ' 	  + dev.dump('0x1800', '0x2a00').value.name);
-				console.log('Manufacturer Name: ' + dev.dump('0x180a', '0x2a29').value.manufacturerName);
-				console.log('Model Number: ' 	  + dev.dump('0x180a', '0x2a24').value.modelNum);
-				console.log('Firmware Revision: ' + dev.dump('0x180a', '0x2a26').value.firmwareRev);
-				console.log('Hardware Revision: ' + dev.dump('0x180a', '0x2a27').value.hardwareRev);
-				console.log('Software Revision: ' + dev.dump('0x180a', '0x2a28').value.softwareRev);
+// see [2]
+central.on('ind', function (msg) {
+	var dev = msg.periph;
 
-				break;
+	switch (msg.type) {
+	        case 'devIncoming': 
+			// show device basic information, see [3]
+			console.log('Device Name: ' 	  + dev.dump('0x1800', '0x2a00').value.name);
+			console.log('Manufacturer Name: ' + dev.dump('0x180a', '0x2a29').value.manufacturerName);
+			console.log('Model Number: ' 	  + dev.dump('0x180a', '0x2a24').value.modelNum);
+			console.log('Firmware Revision: ' + dev.dump('0x180a', '0x2a26').value.firmwareRev);
+			console.log('Hardware Revision: ' + dev.dump('0x180a', '0x2a27').value.hardwareRev);
+			console.log('Software Revision: ' + dev.dump('0x180a', '0x2a28').value.softwareRev);
 
-			default:
-	            // Not deal with other msg.type in this example
-	            break;
-		}
-	});
-}
+			break;
+
+		default:
+			// Not deal with other msg.type in this example
+			break;
+	}
+});
 ```
 
 
@@ -120,38 +117,37 @@ var central = new BleShepherd('noble');
 // register SensorTag plug-in and fill in the device name
 central.support('ti-sensortag', tiSensortagPlg); 			
 
-central.on('ready', bleApp);	
 central.start();
 
-function bleApp () {
+central.on('ready', function () {
 	console.log('Server is ready. Allow devices to join the network within 300 secs.');
 	central.permitJoin(300);
-	
-	central.on('ind', function (msg) {
-		var dev = msg.periph;
+});	
 
-		switch (msg.type) {
-			case 'devIncoming': 
-				console.log('Device Name: ' 	  + dev.dump('0x1800', '0x2a00').value.name);
-				console.log('Manufacturer Name: ' + dev.dump('0x180a', '0x2a29').value.manufacturerName);
-				console.log('Model Number: ' 	  + dev.dump('0x180a', '0x2a24').value.modelNum);
-				console.log('Firmware Revision: ' + dev.dump('0x180a', '0x2a26').value.firmwareRev);
-				console.log('Hardware Revision: ' + dev.dump('0x180a', '0x2a27').value.hardwareRev);
-				console.log('Software Revision: ' + dev.dump('0x180a', '0x2a28').value.softwareRev);
+central.on('ind', function (msg) {
+	var dev = msg.periph;
 
-				// judge the device that joins the network is TI's SensorTag or not
-				if (dev.name === 'ti-sensortag') {
-					// Do what you'd like to do with your 'ti-sensortag' here
-				}
+	switch (msg.type) {
+		case 'devIncoming': 
+			console.log('Device Name: ' 	  + dev.dump('0x1800', '0x2a00').value.name);
+			console.log('Manufacturer Name: ' + dev.dump('0x180a', '0x2a29').value.manufacturerName);
+			console.log('Model Number: ' 	  + dev.dump('0x180a', '0x2a24').value.modelNum);
+			console.log('Firmware Revision: ' + dev.dump('0x180a', '0x2a26').value.firmwareRev);
+			console.log('Hardware Revision: ' + dev.dump('0x180a', '0x2a27').value.hardwareRev);
+			console.log('Software Revision: ' + dev.dump('0x180a', '0x2a28').value.softwareRev);
 
-				break;
+			// judge the device that joins the network is TI's SensorTag or not
+			if (dev.name === 'ti-sensortag') {
+				// Do what you'd like to do with your 'ti-sensortag' here
+			}
 
-			default:
-	            // Not deal with other msg.type in this example
-	            break;
-		}
-	});
-}
+			break;
+
+		default:
+			// Not deal with other msg.type in this example
+			break;
+	}
+});
 ```
 
 ### 3. Use TI's SensorTag to do something
@@ -174,11 +170,6 @@ var tiSensortagPlg = require('bshep-plugin-ti-sensortag1');
 
 var central = new BleShepherd('noble');
 
-central.support('ti-sensortag', tiSensortagPlg); 
-
-central.on('ready', bleApp);	
-central.start();
-
 // Declare service and characteristic UUID of SensorTag
 var IR_TEMPERATURE_UUID			= '0xf000aa0004514000b000000000000000';	// see [1]
 var IR_TEMPERATURE_DATA_UUID 	= '0xf000aa0104514000b000000000000000';	// see [1]
@@ -191,55 +182,59 @@ var HUMIDITY_CONFIG_UUID  		= '0xf000aa2204514000b000000000000000'; // see [2]
 var SIMPLE_KEY_UUID 			= '0xffe0';    							// see [3]
 var SIMPLE_KEY_DATA_UUID      	= '0xffe1';								// see [3]
 
+central.support('ti-sensortag', tiSensortagPlg); 
+	
+central.start();
+
+central.on('ready', function () {
+	central.permitJoin(300);
+});
+
 var seneorTag;
 
-function bleApp () {
-	central.permitJoin(300);
-	
-	central.on('ind', function (msg) {
-		var dev = msg.periph;
+central.on('ind', function (msg) {
+	var dev = msg.periph;
 
-		switch (msg.type) {
-			case 'devIncoming': 
-				console.log('Device Name: ' + dev.dump('0x1800', '0x2a00').value.name);
-				console.log('Manufacturer Name: ' + dev.dump('0x180a', '0x2a29').value.manufacturerName);
-				console.log('Model Number: ' + dev.dump('0x180a', '0x2a24').value.modelNum);
-				console.log('Firmware Revision : ' + dev.dump('0x180a', '0x2a26').value.firmwareRev);
-				console.log('Hardware Revision : ' + dev.dump('0x180a', '0x2a27').value.hardwareRev);
-				console.log('Software Revision : ' + dev.dump('0x180a', '0x2a28').value.softwareRev);
+	switch (msg.type) {
+		case 'devIncoming': 
+			console.log('Device Name: ' + dev.dump('0x1800', '0x2a00').value.name);
+			console.log('Manufacturer Name: ' + dev.dump('0x180a', '0x2a29').value.manufacturerName);
+			console.log('Model Number: ' + dev.dump('0x180a', '0x2a24').value.modelNum);
+			console.log('Firmware Revision : ' + dev.dump('0x180a', '0x2a26').value.firmwareRev);
+			console.log('Hardware Revision : ' + dev.dump('0x180a', '0x2a27').value.hardwareRev);
+			console.log('Software Revision : ' + dev.dump('0x180a', '0x2a28').value.softwareRev);
 
-				if (dev.name === 'ti-sensortag') {
-					// Do what you'd like to do with your 'ti-sensortag' here
-					seneorTag = dev;
+			if (dev.name === 'ti-sensortag') {
+				// Do what you'd like to do with your 'ti-sensortag' here
+				seneorTag = dev;
 
-					// Register a handler to handle notification of simple key
-					seneorTag.onNotified(SIMPLE_KEY_UUID, SIMPLE_KEY_DATA_UUID, simpleKeyChange);
+				// Register a handler to handle notification of simple key
+				seneorTag.onNotified(SIMPLE_KEY_UUID, SIMPLE_KEY_DATA_UUID, simpleKeyChange);
 
-					// Enable Simple keys notification
-					seneorTag.configNotify(SIMPLE_KEY_UUID, SIMPLE_KEY_DATA_UUID, true);
+				// Enable Simple keys notification
+				seneorTag.configNotify(SIMPLE_KEY_UUID, SIMPLE_KEY_DATA_UUID, true);
 
-					// Start sensors and perform measurements each second
-					seneorTag.write(IR_TEMPERATURE_UUID, IR_TEMPERATURE_CONFIG_UUID, { config: 1 });
-					seneorTag.write(HUMIDITY_UUID, HUMIDITY_CONFIG_UUID, { config: 1 });
-				}
-				break;
+				// Start sensors and perform measurements each second
+				seneorTag.write(IR_TEMPERATURE_UUID, IR_TEMPERATURE_CONFIG_UUID, { config: 1 });
+				seneorTag.write(HUMIDITY_UUID, HUMIDITY_CONFIG_UUID, { config: 1 });
+			}
+			break;
 
-			case 'attNotify':
-				var data = msg.data;
+		case 'attNotify':
+			var data = msg.data;
 				 
-				if (data.sid.uuid === IR_TEMPERATURE_UUID && data.cid.uuid === IR_TEMPERATURE_DATA_UUID) {
-					console.log('>> IR Temperature value changed: ' + irTempConverter(data.value));
-				} else if (data.sid.uuid === HUMIDITY_UUID && data.cid.uuid === HUMIDITY_DATA_UUID) {
-					console.log('>> Humidity value changed: ' + humidConverter(data.value));
-				}
-				break;
+			if (data.sid.uuid === IR_TEMPERATURE_UUID && data.cid.uuid === IR_TEMPERATURE_DATA_UUID) {
+				console.log('>> IR Temperature value changed: ' + irTempConverter(data.value));
+			} else if (data.sid.uuid === HUMIDITY_UUID && data.cid.uuid === HUMIDITY_DATA_UUID) {
+				console.log('>> Humidity value changed: ' + humidConverter(data.value));
+			}
+			break;
 
-			default:
-	            // Not deal with other msg.type in this example
-	            break;
-		}
-	});
-}
+		default:
+			// Not deal with other msg.type in this example
+			break;
+	}
+});
 
 // simple key characteristic change handler
 function simpleKeyChange (data) {
