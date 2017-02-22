@@ -109,7 +109,7 @@ Here I made two demos to demonstrate how ble-shepherd can be integrated into a w
 
 ### 1. BLE webapp with ExpressJS and Bootstrap
 
-[Here is the document](https://github.com/bluetoother/ble-shepherd/blob/master/doc/demo.md) that shows how I built this app.  
+[Here is the document](https://github.com/bluetoother/ble-shepherd/wiki/Demo) that shows how I built this app.  
 
 ![ble-shepherd webapp](https://github.com/bluetoother/documents/blob/master/ble-shepherd/bShepherdWeb.png)  
 
