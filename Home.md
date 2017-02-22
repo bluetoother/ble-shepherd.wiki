@@ -1,6 +1,6 @@
 <a name="Overview"></a>
 <br />
-## 1. Overview  
+## Overview  
 
 **ble-shepherd** is a BLE network controller running on node.js. It is an extension of BLE *central* device that aims to help you in building a BLE machine network with less effort.(Here is a quick [**DEMO**](https://github.com/bluetoother/ble-shepherd#2-ble-webapp-with-http-server-and-reactjs)!)  
 
@@ -37,7 +37,7 @@ At this moment, **ble-shepherd** is built on top of [cc-bnp](https://github.com/
 <a name="Features"></a>
 <br />
 ********************************************
-### Features  
+## Features  
 
 - Building your machine network with BLE devices.  
 - Controlling the network with no pain. Features of auto reconnection, permission of device joining, built-in database, and many more are off-the-shelf.  
@@ -49,7 +49,7 @@ At this moment, **ble-shepherd** is built on top of [cc-bnp](https://github.com/
 <a name="Installation"></a>
 <br />
 ********************************************
-### Installation  
+## Installation  
 
 > $ npm install ble-shepherd --save  
 
@@ -62,7 +62,7 @@ At this moment, **ble-shepherd** is built on top of [cc-bnp](https://github.com/
 <a name="Usage"></a>
 <br />
 ********************************************
-### Usage  
+## Usage  
 
 The following example shows how to create a new instance of the `BleShepherd` class and call method `start()` to bring the `central` up with different sub-module.  
 
@@ -103,7 +103,7 @@ central.start();
 <a name="Demo"></a>  
 <br />  
 ********************************************  
-### Demo  
+## Demo  
 
 Here I made two demos to demonstrate how ble-shepherd can be integrated into a webapp along with different techniques. The first webapp uses [ExpressJS](https://expressjs.com/) and [Bootstrap](http://getbootstrap.com/) while the other uses node.js [http](https://nodejs.org/dist/latest-v4.x/docs/api/http.html#http_class_http_server) server and [ReactJS](https://facebook.github.io/react/).  
 
@@ -122,7 +122,7 @@ In order to demonstrate without any physical device, I also made an app with som
 <a name="Example"></a>  
 <br />  
 ********************************************  
-### Example  
+## Example  
 
 [sensorTagApp.js](https://github.com/bluetoother/ble-shepherd/blob/master/examples/sensorTagApp.js) is a very simple application with a sensorTag and a keyFob.  
 
