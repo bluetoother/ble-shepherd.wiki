@@ -30,6 +30,7 @@
   - ['permitJoining'](#EVT_permit)  
   - ['ind'](#EVT_ind)  
     - 'devIncoming', 'devLeaving', 'devStatus', 'devNeedPasskey', 'attNotify' and 'attChange'  
+
 **[BlePeripheral Class](#BlePeripheral)**  
 - APIs
   - [peripheral.connect()](#API_connect)  
