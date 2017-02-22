@@ -2,7 +2,7 @@
 <br />
 ## Overview  
 
-**ble-shepherd** is a BLE network controller running on node.js. It is an extension of BLE *central* device that aims to help you in building a BLE machine network with less effort.(Here is a quick [**DEMO**](https://github.com/bluetoother/ble-shepherd#2-ble-webapp-with-http-server-and-reactjs)!)  
+**ble-shepherd** is a BLE network controller running on node.js. It is an extension of BLE *central* device that aims to help you in building a BLE machine network with less effort.(Here is a quick [**DEMO**](https://github.com/bluetoother/ble-shepherd/wiki#2-ble-webapp-with-http-server-and-reactjs)!)  
 
 ![BLE Network](https://github.com/bluetoother/documents/blob/master/ble-shepherd/ble_network.png)
   
@@ -571,7 +571,7 @@ Register a plugin provided by the third-party module. The plugin tells **ble-she
 1. `devName` (*String*): The name you'd like to use for the peripherals recognized by this plugin.  
 2. `plugin` (*Object*): An plugin object provided by the device manufacturer.  
 
-Note: Learn more in section **Advanced topics**: [How to create a Plugin for your own device.](https://github.com/bluetoother/ble-shepherd/blob/master/doc/advanced_topics.md#addPlugin).   
+Note: Learn more in section **Advanced topics**: [How to create a Plugin for your own device](https://github.com/bluetoother/ble-shepherd/wiki/Advanced-topics#addPlugin).   
  
 **Returns**  
 
@@ -1006,7 +1006,7 @@ Note: This command is cc-bnp only.
 | mitm     | Boolean  | Optional  | MITM protection | true          |
 | bond     | Boolean  | Optional  | bonding enable  | true          |
 
-Note: Please refer to document [TI BLE Vendor Specific HCI Guide.pdf (P77)](https://github.com/hedywings/ccBnp/raw/master/documents/TI_BLE_Vendor_Specific_HCI_Guide.pdf) for `pairMode` and `ioCap` descriptions.  
+Note: Please refer to document [TI BLE Vendor Specific HCI Guide.pdf (P77)](https://github.com/bluetoother/documents/blob/master/cc-bnp/TI_BLE_Vendor_Specific_HCI_Guide.pdf) for `pairMode` and `ioCap` descriptions.  
 
 **Returns**  
 
@@ -1297,11 +1297,11 @@ peripheral.dump('0x1800', '0x2a00');
 *************************************************  
 ## Advanced topics  
 
-Here is a [tutorial of the advanced topics](https://github.com/bluetoother/ble-shepherd/blob/master/doc/advanced_topics.md) to illustrate how to do further settings in ble-shepherd, e.g., register private definitions.  
+Here is a [tutorial of the advanced topics](https://github.com/bluetoother/ble-shepherd/wiki/Advanced-topics) to illustrate how to do further settings in ble-shepherd, e.g., register private definitions.  
 
-- [How to define your own Services and Characteristics.](https://github.com/bluetoother/ble-shepherd/blob/master/doc/advanced_topics.md#addDefinition)  
-- [How to add your own Services to central.](https://github.com/bluetoother/ble-shepherd/blob/master/doc/advanced_topics.md#addService)  
-- [How to create a Plugin belong your own device.](https://github.com/bluetoother/ble-shepherd/blob/master/doc/advanced_topics.md#addPlugin)  
+- [How to define your own Services and Characteristics.](https://github.com/bluetoother/ble-shepherd/wiki/Advanced-topics#addDefinition)  
+- [How to add your own Services to central.](https://github.com/bluetoother/ble-shepherd/wiki/Advanced-topics#addService)  
+- [How to create a Plugin belong your own device.](https://github.com/bluetoother/ble-shepherd/wiki/Advanced-topics#addPlugin)  
 
 <a name="Example"></a>  
 <br />  
