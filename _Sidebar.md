@@ -3,6 +3,7 @@
 - [Installation](#Installation)  
 - [Usage](#Usage)  
 - [Demo](#Demo)  
+
 **[BleShepherd Class](#BleShepherd)**  
 - APIs  
   - [new BleShepherd()](#API_BShepherdCcbnp) with `cc-bnp` sub-module  
@@ -45,5 +46,6 @@
   - [peripheral.configNotify()](#API_configNotify)  
   - [peripheral.onNotified()](#API_onNotified)  
   - [peripheral.dump()](#API_dump)  
+
 **[Advanced topics](#Advanced)**
 **[Example](#Example)**
