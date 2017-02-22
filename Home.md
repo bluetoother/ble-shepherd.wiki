@@ -37,7 +37,7 @@ At this moment, **ble-shepherd** is built on top of [cc-bnp](https://github.com/
 <a name="Features"></a>
 <br />
 ********************************************
-### 2. Features  
+### Features  
 
 - Building your machine network with BLE devices.  
 - Controlling the network with no pain. Features of auto reconnection, permission of device joining, built-in database, and many more are off-the-shelf.  
@@ -49,7 +49,7 @@ At this moment, **ble-shepherd** is built on top of [cc-bnp](https://github.com/
 <a name="Installation"></a>
 <br />
 ********************************************
-### 3. Installation  
+### Installation  
 
 > $ npm install ble-shepherd --save  
 
@@ -62,7 +62,7 @@ At this moment, **ble-shepherd** is built on top of [cc-bnp](https://github.com/
 <a name="Usage"></a>
 <br />
 ********************************************
-### 4. Usage  
+### Usage  
 
 The following example shows how to create a new instance of the `BleShepherd` class and call method `start()` to bring the `central` up with different sub-module.  
 
@@ -103,7 +103,7 @@ central.start();
 <a name="Demo"></a>  
 <br />  
 ********************************************  
-## 5. Demo  
+### Demo  
 
 Here I made two demos to demonstrate how ble-shepherd can be integrated into a webapp along with different techniques. The first webapp uses [ExpressJS](https://expressjs.com/) and [Bootstrap](http://getbootstrap.com/) while the other uses node.js [http](https://nodejs.org/dist/latest-v4.x/docs/api/http.html#http_class_http_server) server and [ReactJS](https://facebook.github.io/react/).  
 
@@ -122,14 +122,14 @@ In order to demonstrate without any physical device, I also made an app with som
 <a name="Example"></a>  
 <br />  
 ********************************************  
-## 6. Example  
+### Example  
 
 [sensorTagApp.js](https://github.com/bluetoother/ble-shepherd/blob/master/examples/sensorTagApp.js) is a very simple application with a sensorTag and a keyFob.  
 
 <a name="BleShepherd"></a>
 <br />  
 ********************************************  
-### 7. BleShepherd Class  
+## BleShepherd Class  
 
 Exposed by `require('ble-shepherd')`. According to the different sub-module, this class needs to be filled with different parameters when creating a new instance.  
 
@@ -740,7 +740,7 @@ blocker.unblock('0xd05fb820a6bd');
 <a name = "EVT_ready"></a>
 <br />  
 ********************************************  
-###Event: 'ready'  
+### Event: 'ready'  
 
 Listener: `function() { }`  
 The central will fire a `ready` event when central is ready.  
@@ -748,7 +748,7 @@ The central will fire a `ready` event when central is ready.
 <a name = "EVT_error"></a>
 <br />  
 ********************************************  
-###Event: 'error'  
+### Event: 'error'  
 
 Listener: `function(err) { }`  
 The central will fire an `error` event when an error occurs.  
@@ -756,7 +756,7 @@ The central will fire an `error` event when an error occurs.
 <a name = "EVT_permit"></a>
 <br />  
 ********************************************  
-###Event: 'permitJoining'  
+### Event: 'permitJoining'  
 
 Listener: `function(joinTimeLeft) { }`  
 The central will fire a `permitJoining` event when the central is allowing for devices to join the network, where `joinTimeLeft` is number of seconds left to allow devices to join the network. The event will be triggered at each tick of countdown.  
@@ -764,7 +764,7 @@ The central will fire a `permitJoining` event when the central is allowing for d
 <a name = "EVT_ind"></a>  
 <br />  
 ********************************************  
-###Event: 'ind'  
+### Event: 'ind'  
 
 Listener: `function(msg) { }`  
 The central will fire an `ind` event upon receiving an indication from a peripheral. The `msg` is an object with the properties given in the table:  
@@ -887,7 +887,7 @@ The central will fire an `ind` event upon receiving an indication from a periphe
 <a name="BlePeripheral"></a>  
 <br />  
 *************************************************  
-## 8. BlePeripheral Class  
+## BlePeripheral Class  
 
  `central.find(addrOrHdl)` returns an instance of this class, otherwise returns `undefined` if not found. The instance, which is denoted as `peripheral` in this document, represents a remote peripheral in the server.  
 
@@ -1302,7 +1302,7 @@ peripheral.dump('0x1800', '0x2a00');
 <a name="Advanced"></a>  
 <br />  
 *************************************************  
-## 9. Advanced topics  
+## Advanced topics  
 
 Here is a [tutorial of the advanced topics](https://github.com/bluetoother/ble-shepherd/blob/master/doc/advanced_topics.md) to illustrate how to do further settings in ble-shepherd, e.g., register private definitions.  
 
