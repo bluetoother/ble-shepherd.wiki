@@ -119,13 +119,6 @@ In order to demonstrate without any physical device, I also made an app with som
 
 ![ble-shepherd demo](https://github.com/bluetoother/documents/blob/master/quick-demo/quick%20demo(ok).gif)  
 
-<a name="Example"></a>  
-<br />  
-********************************************  
-## Example  
-
-[sensorTagApp.js](https://github.com/bluetoother/ble-shepherd/blob/master/examples/sensorTagApp.js) is a very simple application with a sensorTag and a keyFob.  
-
 <a name="BleShepherd"></a>
 <br />  
 ********************************************  
@@ -1310,3 +1303,9 @@ Here is a [tutorial of the advanced topics](https://github.com/bluetoother/ble-s
 - [How to add your own Services to central.](https://github.com/bluetoother/ble-shepherd/blob/master/doc/advanced_topics.md#addService)  
 - [How to create a Plugin belong your own device.](https://github.com/bluetoother/ble-shepherd/blob/master/doc/advanced_topics.md#addPlugin)  
 
+<a name="Example"></a>  
+<br />  
+********************************************  
+## Example  
+
+[sensorTagApp.js](https://github.com/bluetoother/ble-shepherd/blob/master/examples/sensorTagApp.js) is a very simple application with a sensorTag and a keyFob.  
