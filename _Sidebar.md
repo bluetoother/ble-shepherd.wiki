@@ -47,5 +47,5 @@
   - [peripheral.onNotified()](#API_onNotified)  
   - [peripheral.dump()](#API_dump)  
 
-**[Advanced topics](#Advanced)**
-**[Example](#Example)**
+**[Advanced topics](#Advanced)**  
+**[Example](#Example)**  
