@@ -19,6 +19,7 @@
   - [remove()](#API_remove)  
   - [declare()](#API_declare)  
   - [support()](#API_support)  
+  - [onDiscovered()](#API_onDiscovered)
   - [Blocker](#Blocker)  
     - [blocker.enable()](#API_enable)  
     - [blocker.disable()](#API_disable)  
