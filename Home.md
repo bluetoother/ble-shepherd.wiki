@@ -610,6 +610,52 @@ function app () {
 }
 ```  
 
+<a name="API_onDiscovered"></a>  
+<br />  
+********************************************  
+###.onDiscovered(hdlr)  
+Register a handler to handle discovered peripheral and decide whether to allow them to join the network.  
+
+**Arguments**  
+
+1. `hdlr` (*Function*): `function (periphInfo) {}`. Handler function, it should return `true` or `false` to let central know whether or not to add the peripheral to the network. `periphInfo` is an object with properties shown in the following table.  
+
+* `periphInfo` data  
+
+| Property      | Type   | Description                           |  
+|---------------|--------|---------------------------------------|  
+| addr          | String | Address of the peripheral device      |  
+| advertisement | Object | Advertisement data of the peripheral. |  
+
+* `advertisement` data  
+
+| Property         | Type   | Mandatory | Description                                   |  
+|------------------|--------|-----------|-----------------------------------------------|  
+| flags            | Number | Optional  | Discovery Mode                                |  
+| serviceUuids     | Object | Optional  | An array of service UUID                      |  
+| localName        | String | Optional  | Local name                                    |  
+| txPowerLevel     | Number | Optional  | TX Power Leve                                 |  
+| connInterval     | Object | Optional  | Min and Max values of the connection interval |  
+| serviceData      | Object | Optional  | Service Data                                  |  
+| manufacturerData | Buffer | Optional  | Manufacturer Specific Data                    |  
+ 
+**Returns**  
+
+- (*Object*): central.  
+  
+**Example**  
+  
+```javascript  
+var discoveredHdlr = function (peripheralInfo) {
+    if (peripheralInfo.addr === '0xd05fb820ceef')
+        return false;
+
+    return true
+}
+
+central.onDiscovered(discoveredHdlr);
+```  
+
 <a name="Blocker"></a>  
 <br />  
 ********************************************  
