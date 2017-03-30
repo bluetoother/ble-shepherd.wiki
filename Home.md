@@ -618,7 +618,7 @@ Register a handler to handle discovered peripheral and decide whether to allow t
 
 **Arguments**  
 
-1. `hdlr` (*Function*): `function (periphInfo) {}`. Handler function, it should return `true` or `false` to let central know whether or not to add the peripheral to the network. `periphInfo` is an object with properties shown in the following table.  
+1. `hdlr` (*Function*): `function (periphInfo, callback) {}`. Handler function, it should return `true` or `false` to let central know whether or not to add the peripheral to the network. `periphInfo` is an object with properties shown in the following table.  
 
   * `periphInfo` data  
 
@@ -627,17 +627,17 @@ Register a handler to handle discovered peripheral and decide whether to allow t
   | addr          | String | Address of the peripheral device      |  
   | advertisement | Object | Advertisement data of the peripheral. |  
 
-  * `advertisement` data  
+    * `advertisement` data  
 
-  | Property         | Type   | Mandatory | Description                                   |  
-  |------------------|--------|-----------|-----------------------------------------------|  
-  | flags            | Number | Optional  | Discovery Mode                                |  
-  | serviceUuids     | Object | Optional  | An array of service UUID                      |  
-  | localName        | String | Optional  | Local name                                    |  
-  | txPowerLevel     | Number | Optional  | TX Power Leve                                 |  
-  | connInterval     | Object | Optional  | Min and Max values of the connection interval |  
-  | serviceData      | Object | Optional  | Service Data                                  |  
-  | manufacturerData | Buffer | Optional  | Manufacturer Specific Data                    |  
+    | Property         | Type   | Mandatory | Description                                   |  
+    |------------------|--------|-----------|-----------------------------------------------|  
+    | flags            | Number | Optional  | Discovery Mode                                |  
+    | serviceUuids     | Object | Optional  | An array of service UUID                      |  
+    | localName        | String | Optional  | Local name                                    |  
+    | txPowerLevel     | Number | Optional  | TX Power Leve                                 |  
+    | connInterval     | Object | Optional  | Min and Max values of the connection interval |  
+    | serviceData      | Object | Optional  | Service Data                                  |  
+    | manufacturerData | Buffer | Optional  | Manufacturer Specific Data                    |  
  
 **Returns**  
 
