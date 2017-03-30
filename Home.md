@@ -345,7 +345,7 @@ central.tuneLink({ interval: 4000 }, function (err) {
 <a name="API_permitJoin"></a>  
 <br />  
 ********************************************  
-###.permitJoin(duration)  
+### .permitJoin(duration)  
 Allow or disallow devices to join the network. The central will fire a `'permitJoining'` event when central is opened or closed for devices to join the network.  
 
 **Arguments**  
@@ -366,7 +366,7 @@ central.permitJoin(60);
 <a name="API_list"></a>  
 <br />  
 ********************************************  
-###.list([addrs])  
+### .list([addrs])  
 List records of joined Peripheral Devices managed by central.  
 
 **Arguments**  
@@ -468,7 +468,7 @@ devRecords is an array with records to show each Peripheral's information
 <a name="API_find"></a>  
 <br />  
 ********************************************  
-###.find(addrOrHdl)  
+### .find(addrOrHdl)  
 Find a peripheral maintained by the central.  
 
 **Arguments**  
@@ -492,7 +492,7 @@ var peripheral = central.find(0);
 <a name="API_remove"></a>  
 <br />  
 ********************************************  
-###.remove(addrOrHdl[, callback])  
+### .remove(addrOrHdl[, callback])  
 Disconnect from the remote BLE peripheral and remove its record from database. The central will fire an `'ind'` event with meaasge type `'devLeaving'` when procedure of removing accomplished.  
 
 **Arguments**  
@@ -528,7 +528,7 @@ central.remove(0, function (err) {
 <a name="API_declare"></a>  
 <br />  
 ********************************************  
-###.declare(type, regObjs)  
+### .declare(type, regObjs)  
 Allows you to declare private Services or Characteristic definitions. The definition tells **ble-shepherd** of how to parse and build the packet.  
 
 **Arguments**  
@@ -563,7 +563,7 @@ central.declare('characteristic', [
 <a name="API_support"></a>  
 <br />  
 ********************************************  
-###.support(devName, plugin)  
+### .support(devName, plugin)  
 Register a plugin provided by the third-party module. The plugin tells **ble-shepherd** of how to recognize a third-party BLE module/product.  
 
 **Arguments**  
@@ -613,7 +613,7 @@ function app () {
 <a name="API_onDiscovered"></a>  
 <br />  
 ********************************************  
-###.onDiscovered(hdlr)  
+### .onDiscovered(hdlr)  
 Register a handler to handle discovered peripheral and decide whether to allow them to join the network.  
 
 **Arguments**  
@@ -936,7 +936,7 @@ The central will fire an `ind` event upon receiving an indication from a periphe
 <a name="API_connect"></a>  
 <br />  
 *************************************************  
-###.connect([callback])  
+### .connect([callback])  
 Connect to a remote BLE peripheral. The central will fire an `'ind'` event with message type `'devStatus'` and message data 'online' when connection is established and will fire an `'ind'` event with message type `'devIncoming'` when peripheral synchronization accomplished.  
 
 **Arguments**  
@@ -971,7 +971,7 @@ if (peripheral) {
 <a name="API_disconnect"></a>  
 <br />  
 *************************************************  
-###.disconnect([callback])  
+### .disconnect([callback])  
 Disconnect from the remote BLE peripheral. The central will fire an `'ind'` event with message type `'devStatus'` and message data 'offline' when procedure of disconnecting accomplished.   
 
 **Arguments**  
@@ -998,7 +998,7 @@ peripheral.disconnect(function (err) {
 <a name="API_periTuneLink"></a>  
 <br />  
 *************************************************  
-###.tuneLink(setting[, callback])  
+### .tuneLink(setting[, callback])  
 Update link parameters of the peripheral.  
 
 **Arguments**  
@@ -1035,7 +1035,7 @@ peripheral.tuneLink({ interval: 4000 }, function (err) {
 <a name="API_secure"></a>  
 <br />  
 *************************************************  
-###.secure([setting][, callback])  
+### .secure([setting][, callback])  
 Encrypt the connection between central and peripheral. The central will fire an `'ind'` event along with message type `'devNeedPasskey'` if it requires a passkey during encryption procedure for MITM protection.  
 
 Note: This command is cc-bnp only.  
@@ -1084,7 +1084,7 @@ peripheral.encrypt(setting, function (err) {
 <a name="API_returnPasskey"></a>  
 <br />  
 *************************************************  
-###.returnPasskey(passkey[, callback])  
+### .returnPasskey(passkey[, callback])  
 Return the passkey required by the encryption procedure.  
 
 Note: This command is cc-bnp only.  
@@ -1110,7 +1110,7 @@ peripheral.returnPasskey('123456', function (err) {
 <a name="API_maintain"></a>  
 <br />  
 *************************************************  
-###.maintain([callback])  
+### .maintain([callback])  
 Maintain the peripheral instance. This will refresh its record on central by reading all Characteristic values from the remote device.  
 
 **Arguments**  
@@ -1133,7 +1133,7 @@ peripheral.maintain(function (err) {
 <a name="API_read"></a>  
 <br />  
 *************************************************  
-###.read(sid, cid[, callback])  
+### .read(sid, cid[, callback])  
 Read the value of an allocated Characteristic from the remote device.  
 
 **Arguments**  
@@ -1169,7 +1169,7 @@ peripheral.read(1, 3, function (err, value) {
 <a name="API_readDesc"></a>  
 <br />  
 *************************************************  
-###.readDesc(sid, cid[, callback])  
+### .readDesc(sid, cid[, callback])  
 Read the description from an allocated Characteristic on the remote device.  
 
 **Arguments**  
@@ -1196,7 +1196,7 @@ peripheral.readDesc('0xfff0', '0xfff1', function (err, description) {
 <a name="API_write"></a>  
 <br />  
 *************************************************  
-###.write(sid, cid, value[, callback])  
+### .write(sid, cid, value[, callback])  
 Write a value to the allocated Characteristic on the remote device.  
 
 **Arguments**  
@@ -1229,7 +1229,7 @@ peripheral.write('0xfff0', '0xfff3', new Buffer([ 1 ]), function (err) {
 <a name="API_configNotify"></a>  
 <br />  
 *************************************************  
-###.configNotify(sid, cid, config[, callback])  
+### .configNotify(sid, cid, config[, callback])  
 Enable or disable the indication/notification of a Characteristic.  
 
 **Arguments**  
@@ -1255,7 +1255,7 @@ peripheral.configNotify('0xfff0', '0xfff4', true, function (err) {
 <a name="API_onNotified"></a>  
 <br />  
 *************************************************  
-###.onNotified(sid, cid, fn)  
+### .onNotified(sid, cid, fn)  
 Register a handler to handle notification or indication of the Characteristic.  
 
 **Arguments**  
@@ -1281,7 +1281,7 @@ Register a handler to handle notification or indication of the Characteristic.
 <a name="API_dump"></a>  
 <br />  
 *************************************************  
-###.dump([sid[, cid]])  
+### .dump([sid[, cid]])  
 Dump record of the peripheral if arguments not given, dump a specified Service if only given `sid` or dump a specified Characteristic if given `sid` and `cid`. 
 
 **Arguments**  
